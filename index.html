@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MailCenter Pro</title>
+
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    margin: 0;
+    padding: 18px;
+}
+header {
+    background: #173b63;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+h1 {
+    font-size: 23px;
+    margin: 0;
+}
+.panel {
+    background: white;
+    padding: 16px;
+    margin-top: 15px;
+    border-radius: 10px;
+}
+button {
+    background: #173b63;
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    padding: 12px;
+    width: 100%;
+    margin-top: 8px;
+    cursor: pointer;
+}
+#status {
+    color: #555;
+    overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>MailCenter Pro</h1>
+<p>Outlook Business Assistant</p>
+</header>
+
+<div class="panel">
+<h3>Verbindungsstatus</h3>
+<p id="status">Office-Verbindung wird geprüft...</p>
+<button onclick="testConnection()">
+Outlook-Verbindung testen
+</button>
+</div>
+
+<div class="panel">
+<h3>Geplante Funktionen</h3>
+<p>✓ Textbausteine</p>
+<p>✓ E-Mail-Suche</p>
+<p>✓ Wichtige Nachrichten</p>
+<p>✓ Farbige Markierungen</p>
+<p>✓ E-Mail-Übersetzung</p>
+<p>✓ Professionelle Formulierungen</p>
+</div>
+
+<script>
+function testConnection() {
+    var status = document.getElementById("status");
+
+    try {
+        if (typeof Office !== "undefined" &&
+            Office.context &&
+            Office.context.mailbox) {
+            status.textContent =
+                "Outlook-Verbindung erfolgreich!";
+            status.style.color = "green";
+        } else {
+            status.textContent =
+                "Keine Outlook-Verbindung erkannt.";
+        }
+    } catch (error) {
+        status.textContent = error.message;
+    }
+}
+
+if (typeof Office !== "undefined") {
+    Office.onReady(function () {
+        testConnection();
+    });
+} else {
+    document.getElementById("status").textContent =
+        "Office.js konnte nicht geladen werden.";
+}
+</script>
+
+</body>
+</html>
